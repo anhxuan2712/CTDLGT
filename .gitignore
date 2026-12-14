@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+*.dSYM/
+
+# Compiled C/C++ binaries & object files
+*.o
+*.out
+*.exe
+main
+a.out
+
+# IDE / Editor
+.vscode/
+.idea/
