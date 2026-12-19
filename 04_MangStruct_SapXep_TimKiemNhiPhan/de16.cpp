@@ -35,7 +35,7 @@ void Xuat(sinhvien a[], int n){
 }
 
 void SapXep(sinhvien a[], int n){
-    for(int i=1,i<n;i++){
+    for(int i=1;i<n;i++){
         sinhvien tmp=a[i];
         int j=i-1;
         while(j>=0&&a[j].dtk>tmp.dtk){
@@ -43,6 +43,44 @@ void SapXep(sinhvien a[], int n){
             j--;
         }
         a[j+1]=tmp;
+    }
+}
+
+void TimKiem(sinhvien a[], int n, float x){
+    int l=0, r=n-1;
+    int pos=-1;
+    while(l<=r){
+        int mid=(l+r)/2;
+        if(a[mid].dtk==x){
+            pos=mid;
+            break;
+        }
+        else if(a[mid].dtk<x){
+            l=mid+1;
+        }
+        else{
+            r=mid-1;
+        }
+    }
+    if(pos==-1){
+        cout<<"Khong tim thay sinh vien co diem tong ket bang "<<x<<"!\n";
+    }
+    else{
+        int i=pos;
+        while(i>0&&a[i-1].dtk==x){
+            i--;
+        }
+        int j=pos;
+        while(j<n-1&&a[j+1].dtk==x){
+            j++;
+        }
+        for(int k=i;k<=j;k++){
+            cout<<"Ma sinh vien: "<<a[k].masv<<endl;
+            cout<<"Ten sinh vien: "<<a[k].ten<<endl;
+            cout<<"Lop: "<<a[k].lop<<endl;
+            cout<<"Diem tong ket: "<<a[k].dtk<<endl;
+            cout<<"--------------------"<<endl;
+        }
     }
 }
 
@@ -57,4 +95,10 @@ int main(){
     SapXep(a,n);
     cout<<"Danh sach sinh vien sau khi sap xep tang dan theo diem tong ket\n";
     Xuat(a,n);
+    float x;
+    cout<<"Nhap diem tong ket X can tim: ";
+    cin>>x;
+    cout<<"Danh sach sinh vien co diem tong ket bang "<<x<<endl;
+    TimKiem(a,n,x);
+    return 0;
 }

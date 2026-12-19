@@ -93,9 +93,14 @@ Node* Timkiem(Tree t, int ma){
 int main(){
 	Tree t;
 	Taotree(t);
-	int n;
-	cout<<"Nhap so luong sinh vien: ";
-	cin>>n;
+	do{
+		int n;
+		cout<<"Nhap so luong sinh vien: ";
+		cin>>n;
+		if(n<=0){
+			cout<<"So luong sinh vien phai lon hon 0. Nhap lai!\n";
+		}
+	}while(n<=0);
 	for(int i=0;i<n;i++){
 		cout<<"Nhap thong tin sinh vien thu "<<i+1<<endl;
 		Sinhvien sv=Nhap();
