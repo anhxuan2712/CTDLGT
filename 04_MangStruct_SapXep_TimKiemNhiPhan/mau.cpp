@@ -7,103 +7,121 @@ struct Sinhvien{
 	string ten;
 	string lop;
 	float diemtk;
+	string hanhkiem;
 };
 
-void Nhap(Sinhvien a[], int n){
-	for(int i=0;i<n;i++){
-		cout<<"Nhap thong tin sinh vien thu "<<i+1<<endl;
-		cout<<"Nhap ma sinh vien: ";
-		cin>>a[i].masv;
-		cin.ignore();
-		cout<<"Nhap ten sinh vien: ";
-		getline(cin,a[i].ten);
-		cout<<"Nhap lop: ";
-		getline(cin,a[i].lop);
-		cout<<"Nhap diem tong ket: ";
-		cin>>a[i].diemtk;
+struct Node{
+	Sinhvien data;
+	Node* pLeft;
+	Node* pRight;
+};
+
+typedef Node* Tree;
+
+void Taotree(Tree &t){
+	t=NULL;
+}
+
+Node* Taonode(Sinhvien x){
+	Node* p=new Node;
+	if(p==NULL){
+		cout<<"Khong du bo nho!";
+		return NULL;
+	}
+	p->data=x;
+	p->pLeft=NULL;
+	p->pRight=NULL;
+	return p;
+}
+
+void Chennode(Tree &t, Node* p){
+	if(t==NULL){
+		t=p;
+		return;
+	}
+	if(p->data.masv < t->data.masv){
+		Chennode(t->pLeft,p);
+	}
+	else if(p->data.masv > t->data.masv){
+		Chennode(t->pRight,p);
 	}
 }
 
-void Xuat(Sinhvien a[], int n){
-	for(int i=0;i<n;i++){
-		cout<<"Ma sinh vien: "<<a[i].masv<<endl;
-		cout<<"Ten sinh vien: "<<a[i].ten<<endl;
-		cout<<"Lop: "<<a[i].lop<<endl;
-		cout<<"Diem tong ket: "<<a[i].diemtk<<endl;
+Sinhvien Nhap(){
+	Sinhvien sv;
+	cout<<"Nhap ma sinh vien: ";
+	cin>>sv.masv;
+	cin.ignore();
+	cout<<"Nhap ten sinh vien: ";
+	getline(cin,sv.ten);
+	cout<<"Nhap lop: ";
+	getline(cin,sv.lop);
+	cout<<"Nhap diem tong ket: ";
+	cin>>sv.diemtk;
+	cin.ignore();
+	cout<<"Nhap hanh kiem (Tot/Kha/Trung binh/Yeu): ";
+	getline(cin,sv.hanhkiem);
+	return sv;
+}
+
+void Duyet(Tree t){
+	if(t!=NULL){
+		cout<<"Ma sinh vien: "<<t->data.masv<<endl;
+		cout<<"Ten sinh vien: "<<t->data.ten<<endl;
+		cout<<"Lop: "<<t->data.lop<<endl;
+		cout<<"Diem tong ket: "<<t->data.diemtk<<endl;
+		cout<<"Hanh kiem: "<<t->data.hanhkiem<<endl;
 		cout<<"--------------------"<<endl;
+		Duyet(t->pLeft);
+		Duyet(t->pRight);
 	}
 }
 
-void Sapxep(Sinhvien a[], int n){
-	for(int i=1;i<n;i++){
-		Sinhvien key=a[i];
-		int j=i-1;
-		while(j>=0&&a[j].diemtk>key.diemtk){
-			a[j+1]=a[j];
-			j--;
-		}
-		a[j+1]=key;
+Node* Timkiem(Tree t, int ma){
+	if(t==NULL){
+		return NULL;
 	}
-}
-
-void Timkiem(Sinhvien a[], int n, float x){
-	int l=0, r=n-1;
-	int pos=-1;
-	while(l<=r){
-		int mid=(l+r)/2;
-		if(a[mid].diemtk==x){
-			pos=mid;
-			break;
-		}
-		else if(a[mid].diemtk<x){
-			l=mid+1;
-		}
-		else{
-			r=mid-1;
-		}
+	if(ma == t->data.masv){
+		return t;
 	}
-	if(pos==-1){
-		cout<<"Khong tim thay sinh vien co diem tong ket bang "<<x<<"!\n";
+	if(ma < t->data.masv){
+		return Timkiem(t->pLeft,ma);
 	}
-	else{
-		int i=pos;
-		while(i>0&&a[i-1].diemtk==x){
-			i--;
-		}
-		int j=pos;
-		while(j<n-1&&a[j+1].diemtk==x){
-			j++;
-		}
-		for(int k=i;k<=j;k++){
-			cout<<"Ma sinh vien: "<<a[k].masv<<endl;
-			cout<<"Ten sinh vien: "<<a[k].ten<<endl;
-			cout<<"Lop: "<<a[k].lop<<endl;
-			cout<<"Diem tong ket: "<<a[k].diemtk<<endl;
-			cout<<"--------------------"<<endl;
-		}
-	}
+	return Timkiem(t->pRight,ma);
 }
 
 int main(){
+	Tree t;
+	Taotree(t);
 	int n;
 	cout<<"Nhap so luong sinh vien: ";
 	cin>>n;
-	Sinhvien a[100];
-	
-	Nhap(a,n);
-	
-	cout<<"Danh sach sinh vien vua nhap\n";
-	Xuat(a,n);
-	
-	Sapxep(a,n);
-	cout<<"Danh sach sinh vien sau khi sap xep tang dan theo diem tong ket\n";
-	Xuat(a,n);
-	
-	float x;
-	cout<<"Nhap diem tong ket X can tim: ";
-	cin>>x;
-	cout<<"Danh sach sinh vien co diem tong ket bang "<<x<<endl;
-	Timkiem(a,n,x);
-	
+	for(int i=0;i<n;i++){
+		cout<<"Nhap thong tin sinh vien thu "<<i+1<<endl;
+		Sinhvien sv=Nhap();
+		Node* p=Taonode(sv);
+		Chennode(t,p);
+	}
+
+	cout<<"Danh sach sinh vien trong cay\n";
+	Duyet(t);
+
+	int ma;
+	cout<<"Nhap ma sinh vien can tim: ";
+	cin>>ma;
+	Node* kq=Timkiem(t,ma);
+	if(kq!=NULL){
+		cout<<"Thong tin sinh vien co ma "<<ma<<endl;
+		cout<<"Ma sinh vien: "<<kq->data.masv<<endl;
+		cout<<"Ten sinh vien: "<<kq->data.ten<<endl;
+		cout<<"Lop: "<<kq->data.lop<<endl;
+		cout<<"Diem tong ket: "<<kq->data.diemtk<<endl;
+		cout<<"Hanh kiem: "<<kq->data.hanhkiem<<endl;
+		cout<<"--------------------"<<endl;
+	}
+	else{
+		cout<<"Khong co sinh vien trong cay!\n";
+	}
+
 	return 0;
 }
